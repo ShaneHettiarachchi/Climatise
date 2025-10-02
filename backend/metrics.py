@@ -1,5 +1,6 @@
 import requests
 import json
+import sys
 
 
 
@@ -72,7 +73,11 @@ def metrics(station_name):
 
 
 if __name__ == "__main__":
-    station = "AIREYS INLET"
-    metrics = metrics(station)
+    if len(sys.argv) < 2:
+        print("Usage: python metrics.py <station_name>")
+        sys.exit(1)
+
+    station_name = sys.argv[1]
+    metrics = metrics(station_name)
     if metrics:
         print(json.dumps(metrics, indent= 2))
